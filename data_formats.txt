@@ -1,0 +1,88 @@
+
+#customers
+{
+  "fqn": "postgres.crm_db.public.customers",
+  "connection_name": "postgres_conn",
+  "database_name": "crm_db",
+  "schema_name": "public",
+  "table_name": "customers",
+  "source_system": "PostgreSQL",
+  "columns": [
+    { "name": "customer_id", "type": "UUID" },
+    { "name": "first_name", "type": "VARCHAR(100)" },
+    { "name": "last_name", "type": "VARCHAR(100)" },
+    { "name": "email", "type": "VARCHAR(255)" },
+    { "name": "created_at", "type": "TIMESTAMP" }
+  ]
+}
+
+
+
+
+#orders
+
+{
+  "fqn": "postgres.sales_db.public.orders",
+  "connection_name": "postgres_conn",
+  "database_name": "sales_db",
+  "schema_name": "public",
+  "table_name": "orders",
+  "source_system": "PostgreSQL",
+  "columns": [
+    { "name": "order_id", "type": "INT" },
+    { "name": "customer_id", "type": "UUID" },
+    { "name": "order_amount", "type": "FLOAT" },
+    { "name": "order_date", "type": "TIMESTAMP" }
+  ]
+}
+
+
+#Order Summary
+{
+  "fqn": "postgres.analytics_db.analytics.order_summary",
+  "connection_name": "postgres_conn",
+  "database_name": "analytics_db",
+  "schema_name": "analytics",
+  "table_name": "order_summary",
+  "source_system": "PostgreSQL",
+  "columns": [
+    { "name": "order_id", "type": "INT" },
+    { "name": "total_items", "type": "INT" },
+    { "name": "total_revenue", "type": "FLOAT" },
+    { "name": "processed_at", "type": "TIMESTAMP" }
+  ]
+}
+
+
+
+# To create lineage
+
+#Customers → Orders
+{
+  "upstream_fqn": "postgres.crm_db.public.customers",
+  "downstream_fqn": "postgres.sales_db.public.orders"
+}
+
+
+
+#Orders → Order Summary
+{
+  "upstream_fqn": "postgres.sales_db.public.orders",
+  "downstream_fqn": "postgres.analytics_db.analytics.order_summary"
+}
+
+#GET /datasets/{fqn}
+
+postgres.analytics_db.analytics.order_summary   --> should gve the path
+
+
+#Search datasets
+
+---> use the declared table name or database name etc
+
+
+#get dataset by fqn
+
+-----> pass the fqn key ... examp-( "fqn": "postgres.crm_db.public.customers",)
+
+
