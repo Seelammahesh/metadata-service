@@ -427,14 +427,5 @@ def would_create_cycle(upstream, downstream):
     """
 ```
 
-##  Contributing
-
-1. Install pre-commit hooks: `poetry run pre-commit install`
-2. Make changes
-3. Run tests: `poetry run pytest` (if tests added)
-4. Commit (hooks will auto-format)
-5. Submit PR
-
-
 
 
