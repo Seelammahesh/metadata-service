@@ -93,7 +93,7 @@ docker-compose down
 docker-compose down -v
 ```
 
-## 📚 API Endpoints
+##  API Endpoints
 
 ### **1. Create Dataset**
 ```bash
@@ -185,7 +185,7 @@ Response:
 }
 ```
 
-## 🧪 Testing the API
+##  Testing the API
 
 ### **Complete Test Scenario**
 
@@ -260,7 +260,7 @@ curl "http://localhost:8000/datasets/?q=order"
 curl http://localhost:8000/datasets/snowflake_prod.bi_team.silver.orders_clean
 ```
 
-## 🛠️ Development
+##  Development
 
 ### **Local Development (without Docker)**
 
@@ -310,7 +310,7 @@ poetry run alembic upgrade head
 poetry run alembic downgrade -1
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 metadata-service/
@@ -342,7 +342,7 @@ metadata-service/
 └── README.md
 ```
 
-## 🔍 Technology Stack
+##  Technology Stack
 
 | Component | Technology | Reason |
 |-----------|-----------|---------|
@@ -355,7 +355,7 @@ metadata-service/
 | **Dependencies** | Poetry | Modern Python dependency management |
 | **Code Quality** | Black + Ruff | Automatic formatting and linting |
 
-## 🎯 Features Implemented
+##  Features Implemented
 
 ✅ **Core Requirements**
 - Add dataset metadata with FQN as primary key
@@ -373,7 +373,7 @@ metadata-service/
 - Type hints throughout codebase
 - Detailed comments for maintainability
 
-## 🔒 Error Handling
+##  Error Handling
 
 The API returns appropriate HTTP status codes:
 
@@ -387,7 +387,7 @@ The API returns appropriate HTTP status codes:
 | `422 Unprocessable Entity` | Invalid request data |
 | `500 Internal Server Error` | Database/server error |
 
-## 📊 Performance Considerations
+## Performance Considerations
 
 - **Indexes**: Created on all searchable fields (FQN, connection, database, schema, table, column names)
 - **Connection Pooling**: Configured with 10 base connections + 20 overflow
@@ -395,7 +395,7 @@ The API returns appropriate HTTP status codes:
 - **Efficient Search**: Single SQL query with priority scoring
 - **Cascade Deletes**: Database-level referential integrity
 
-## 🧩 Algorithm Details
+## Algorithm Details
 
 ### **Cycle Detection (DFS-based)**
 
