@@ -1,0 +1,53 @@
+# =========================
+# ENV / SECRETS
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# PYTHON CACHE
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore all __pycache__ inside folders (important for your structure)
+**/__pycache__/
+
+# =========================
+# TEST / CACHE
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+#  IDE FILES
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# 🧹 LOGS
+# =========================
+*.log
+
+
+
+# =========================
+#  DOCKER
+# =========================
+docker-compose.override.yml
+
+# =========================
+#  LINT / FORMAT CACHE
+# =========================
+.ruff_cache/
+
+# =========================
+#  OS FILES
+# =========================
+.DS_Store
+Thumbs.db
